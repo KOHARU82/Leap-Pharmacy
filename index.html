@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leap Pharmacy</title>
+
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Flow Navigation Bar -->
+  <nav class="flow-nav">
+    <div class="flow-nav-inner">
+      <button class="flow-btn active-purple" data-target="register-view">
+        <i class="fa-solid fa-user-plus"></i> 1. Register
+      </button>
+      <span class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+      <button class="flow-btn" data-target="login-view">
+        <i class="fa-solid fa-right-to-bracket"></i> 2. Login
+      </button>
+      <span class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+      <button class="flow-btn" data-target="home-view">
+        <i class="fa-solid fa-store"></i> 3. Home Page
+      </button>
+      <span class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+      <button class="flow-btn" data-target="checkout-view">
+        <i class="fa-solid fa-cart-shopping"></i> 4. Check Out (<span id="nav-cart-count">0</span>)
+      </button>
+      <span class="flow-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+      <button class="flow-btn" data-target="track-view">
+        <i class="fa-solid fa-truck-fast"></i> 5. Track Products
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 1. REGISTER VIEW ==================== -->
+  <section id="register-view" class="view-section active">
+    <div class="auth-wrapper">
+      <div class="auth-card purple-accent">
+        <div class="auth-icon purple-soft">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h2 class="auth-title" data-i18n="reg_title">Register</h2>
+        <p class="auth-subtitle" data-i18n="reg_subtitle">Create your account to start shopping</p>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label data-i18n="label_name">Name</label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="reg-name" placeholder="Enter your full name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_phone">Phone Number or Telegram</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="text" id="reg-phone" placeholder="e.g. 012 345 678 or @username" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_otc">OTC (One-Time Code)</label>
+            <div class="otc-row">
+              <div class="input-icon-wrap flex-1">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="text" id="reg-otc" placeholder="4-digit code" maxlength="4" required />
+              </div>
+              <button type="button" class="btn-outline" id="reg-send-otc" data-i18n="btn_send_otc">Send OTC</button>
+            </div>
+            <small id="reg-otc-hint" class="hint-text"></small>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_location">Location</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" id="reg-location" placeholder="e.g. Phnom Penh, Cambodia" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary purple-bg">
+            <span data-i18n="btn_register">Register & Continue</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          <span data-i18n="have_account">Already have an account?</span>
+          <a href="#" class="switch-link purple-text" data-target="login-view" data-i18n="link_login">Login here</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. LOGIN VIEW ==================== -->
+  <section id="login-view" class="view-section">
+    <div class="auth-wrapper">
+      <div class="auth-card purple-accent">
+        <div class="auth-icon purple-soft">
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <h2 class="auth-title" data-i18n="login_title">Login</h2>
+        <p class="auth-subtitle" data-i18n="login_subtitle">Welcome back! Sign in with your phone</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label data-i18n="label_phone_only">Phone Number</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="text" id="login-phone" placeholder="e.g. 012 345 678" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_otc">OTC (One-Time Code)</label>
+            <div class="otc-row">
+              <div class="input-icon-wrap flex-1">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="text" id="login-otc" placeholder="4-digit code" maxlength="4" required />
+              </div>
+              <button type="button" class="btn-outline" id="login-send-otc" data-i18n="btn_send_otc">Send OTC</button>
+            </div>
+            <small id="login-otc-hint" class="hint-text"></small>
+          </div>
+
+          <button type="submit" class="btn-primary purple-bg">
+            <span data-i18n="btn_login">Login</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          <span data-i18n="no_account">Don't have an account?</span>
+          <a href="#" class="switch-link purple-text" data-target="register-view" data-i18n="link_register">Register here</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HOME PAGE VIEW ==================== -->
+  <section id="home-view" class="view-section">
+    <!-- Header -->
+    <header class="shop-header">
+      <div class="header-inner">
+        <div class="logo switch-link" data-target="home-view">
+          <span class="logo-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          <span class="logo-text">Leap<span class="green-text">Pharmacy</span></span>
+        </div>
+
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search products, brands, categories..." />
+          <button id="search-btn">Search</button>
+        </div>
+
+        <div class="header-actions">
+          <button id="lang-toggle" class="lang-btn" title="Switch Language">
+            <i class="fa-solid fa-globe"></i> <span id="lang-label">KH</span>
+          </button>
+          <button id="cart-icon-btn" class="cart-btn switch-link" data-target="checkout-view">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span data-i18n="cart">Cart</span>
+            <span class="badge" id="header-cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <main class="shop-body">
+      <!-- Hero Slideshow -->
+      <div class="slideshow-container">
+        <div class="slide active slide-1">
+          <div class="slide-content">
+            <span class="slide-pill">Featured Offer</span>
+            <h1 data-i18n="slide1_title">Welcome to Leap Pharmacy</h1>
+            <p data-i18n="slide1_desc">Discover Best Sellers & Exclusive Discounts Delivered Fast</p>
+          </div>
+          <div class="slide-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        </div>
+        <div class="slide slide-2">
+          <div class="slide-content">
+            <span class="slide-pill">Just Dropped</span>
+            <h1 data-i18n="slide2_title">New Arrivals 2026</h1>
+            <p data-i18n="slide2_desc">New medicine arrivals every week</p>
+          </div>
+          <div class="slide-icon"><i class="fa-solid fa-sparkles"></i></div>
+        </div>
+        <div class="slide slide-3">
+          <div class="slide-content">
+            <span class="slide-pill">Limited Coupon</span>
+            <h1 data-i18n="slide3_title">Use Code: LeapAmKhop</h1>
+            <p data-i18n="slide3_desc">Get 10% off at Checkout — Free Standard Delivery</p>
+          </div>
+          <div class="slide-icon"><i class="fa-solid fa-ticket"></i></div>
+        </div>
+        <button class="slide-nav prev" id="prev-slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="slide-nav next" id="next-slide"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="slide-dots" id="slide-dots"></div>
+      </div>
+
+      <!-- Categories -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-heading" data-i18n="cat_heading">All Categories</h2>
+        </div>
+        <div class="category-list" id="category-list">
+          <button class="cat-pill active" data-cat="All"> <span data-i18n="cat_all">All</span></button>
+          <button class="cat-pill" data-cat="Healthcare"> <span data-i18n="cat_Healthcare">Health Care</span></button>
+          <button class="cat-pill" data-cat="Soap"> <span data-i18n="cat_Soap">Soap</span></button>
+          <button class="cat-pill" data-cat="Skincare"> <span data-i18n="cat_Skincare">Skin Care</span></button>
+          <button class="cat-pill" data-cat="Babycare"> <span data-i18n="cat_Babycare">Baby Care</span></button>
+        </div>
+      </div>
+
+      <!-- Best Seller -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-heading"><i class="fa-solid fa-fire green-text"></i> <span data-i18n="best_seller">Best Seller</span></h2>
+        </div>
+        <div class="product-grid" id="best-seller-grid"></div>
+      </div>
+
+      <!-- New Arrival -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-heading"><i class="fa-solid fa-star green-text"></i> <span data-i18n="new_arrival">New Arrival</span></h2>
+        </div>
+        <div class="product-grid" id="new-arrival-grid"></div>
+      </div>
+
+      <!-- Discount -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2 class="section-heading"><i class="fa-solid fa-tags green-text"></i> <span data-i18n="discount_section">Discount Deals</span></h2>
+        </div>
+        <div class="product-grid" id="discount-grid"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="shop-footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <div class="logo footer-logo">
+            <span class="logo-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="logo-text">Leap<span class="green-light-text">Pharmacy</span></span>
+          </div>
+          <p class="footer-desc">Modern, fast, and trusted online shopping experience across Cambodia.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_social">Social Media</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.facebook.com/share/1HT7foanxa/?mibextid=wwXIfr"><i class="fa-brands fa-facebook"></i> Facebook (FB)</a></li>
+            <li><a href="https://t.me/Discipline22"><i class="fa-brands fa-telegram"></i> Telegram (Tele)</a></li>
+            <li><a href="https://www.instagram.com/ko_haru007?dmpr=cTEwd3FhdjVreTR6"><i class="fa-brands fa-instagram"></i> Instagram (IG)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_quick">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="switch-link" data-target="home-view" data-i18n="nav_home">Home Page</a></li>
+            <li><a href="#" class="switch-link" data-target="checkout-view" data-i18n="nav_checkout">Check Out</a></li>
+            <li><a href="#" class="switch-link" data-target="track-view" data-i18n="nav_track">Track Products</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_location">Location</h4>
+          <p class="footer-loc"><i class="fa-solid fa-location-dot"></i> Khan Meanchey,<br />Phnom Penh, Cambodia</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Leap Pharmacy. All rights reserved.</div>
+    </footer>
+  </section>
+
+  <!-- ==================== 4. CHECK OUT VIEW ==================== -->
+  <section id="checkout-view" class="view-section">
+    <div class="page-container">
+      <div class="page-header-row">
+        <h2 class="page-title"><i class="fa-solid fa-cart-shopping green-text"></i> <span data-i18n="checkout_title">Check Out</span></h2>
+        <button class="btn-outline switch-link" data-target="home-view">
+          <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+        </button>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Left: Cart Items -->
+        <div class="card">
+          <h3 class="card-title" data-i18n="cart_items">List Item of Products</h3>
+          <div id="cart-items-container"></div>
+        </div>
+
+        <!-- Right: Summary & Options -->
+        <div class="card sticky-card">
+          <h3 class="card-title" data-i18n="order_summary">Order Summary</h3>
+
+          <div class="discount-box">
+            <label data-i18n="label_discount">Discount (Cash / Coupon / Percentage)</label>
+            <div class="discount-controls">
+              <select id="discount-type">
+                <option value="coupon">Coupon</option>
+                <option value="cash">Cash (\$)</option>
+                <option value="percent">Percentage (%)</option>
+              </select>
+              <div class="discount-input-row">
+                <input type="text" id="discount-input" placeholder="e.g. LeapAmKhop" />
+                <button type="button" class="btn-secondary" id="apply-discount-btn">Apply</button>
+              </div>
+            </div>
+            <small id="discount-msg" class="hint-text"></small>
+          </div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span data-i18n="sub_total">Sub Total</span>
+              <span id="subtotal-val">\$0.00</span>
+            </div>
+            <div class="summary-row discount-row">
+              <span data-i18n="discount_val">Discount</span>
+              <span id="discount-val">-\$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span id="delivery-val">\$0.00</span>
+            </div>
+            <div class="summary-row grand-total">
+              <span data-i18n="grand_total">Grand Total</span>
+              <span id="grandtotal-val">\$0.00</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="payment_method">Select Payment Method</label>
+            <select id="payment-method">
+              <option value="" selected disabled>Choose payment method...</option>
+              <option value="ABA Pay">ABA Pay</option>
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+              <option value="Credit / Debit Card">Credit / Debit Card</option>
+            </select>
+
+          <div id="aba-qr-panel" class="aba-qr-panel" hidden>
+            <div class="aba-qr-card">
+              <div class="aba-qr-header">ABA QR</div>
+              <img src="Qr.jpg" alt="ABA QR Code" class="aba-qr-img" />
+              <div class="aba-qr-meta">
+              </div>
+            </div>
+          </div>
+        </div>
+
+          <div class="form-group">
+            <label data-i18n="delivery_option">Select Delivery Option</label>
+            <select id="delivery-option">
+              <option value="0">Standard Delivery (Free)</option>
+              <option value="2">Express Phnom Penh (\$2.00)</option>
+              <option value="3.5">Provincial Delivery (\$3.50)</option>
+            </select>
+          </div>
+
+          <button id="place-order-btn" class="btn-primary green-bg">
+            <i class="fa-solid fa-lock"></i> <span data-i18n="btn_checkout">Check Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. TRACK PRODUCTS VIEW ==================== -->
+  <section id="track-view" class="view-section">
+    <div class="page-container">
+      <div class="card track-card blue-accent">
+        <div class="track-icon blue-soft"><i class="fa-solid fa-truck-fast"></i></div>
+        <h2 class="page-title" data-i18n="track_title">Track Products</h2>
+        <p class="track-subtitle">Order ID: <strong id="track-order-id" class="blue-text">#LP-2026-001</strong></p>
+
+        <div class="stepper" id="tracking-stepper">
+          <div class="step-line">
+            <div class="step-line-fill" id="step-line-fill"></div>
+          </div>
+          <div class="step active" data-step="0">
+            <div class="step-circle"><i class="fa-solid fa-receipt"></i></div>
+            <span class="step-label">Receive order</span>
+          </div>
+          <div class="step" data-step="1">
+            <div class="step-circle"><i class="fa-solid fa-circle-check"></i></div>
+            <span class="step-label">Confirm payment</span>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-circle"><i class="fa-solid fa-box-open"></i></div>
+            <span class="step-label">Package</span>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle"><i class="fa-solid fa-dolly"></i></div>
+            <span class="step-label">To ship</span>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-circle"><i class="fa-solid fa-truck"></i></div>
+            <span class="step-label">On the way</span>
+          </div>
+          <div class="step" data-step="5">
+            <div class="step-circle"><i class="fa-solid fa-house-circle-check"></i></div>
+            <span class="step-label">Receive products</span>
+          </div>
+        </div>
+
+        <div class="track-details">
+          <div class="track-detail-item">
+            <span class="detail-label">Current Status</span>
+            <strong id="current-status-text" class="blue-text">Receive order</strong>
+          </div>
+          <div class="track-detail-item">
+            <span class="detail-label">Total Paid</span>
+            <strong id="track-total-val">\$0.00</strong>
+          </div>
+          <div class="track-detail-item">
+            <span class="detail-label">Payment Method</span>
+            <strong id="track-payment-val">-</strong>
+          </div>
+        </div>
+
+        <div class="track-actions">
+          <button id="advance-stage-btn" class="btn-primary blue-bg">
+            <i class="fa-solid fa-forward-step"></i> <span data-i18n="btn_advance">Advance Stage (Simulate)</span>
+          </button>
+          <button class="btn-outline switch-link" data-target="home-view" data-i18n="btn_back_home">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
